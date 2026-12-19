@@ -896,6 +896,89 @@ var SITE_SEARCH_INDEX = [{"title":"Sri Lanka welcomes more than 2.2 million tour
   </div>
 </section>
 
+<!-- ============ SUGGEST A TOPIC ============ -->
+<section class="suggest" id="suggest">
+  <style>
+  .suggest-box{max-width:760px;margin:0 auto}
+  .suggest .sec-head{text-align:center;max-width:900px;margin:0 auto}
+  .suggest .sec-head .title{font-size:clamp(34px,4.4vw,52px);margin-top:0}
+  .suggest .sec-head p{margin:0 auto;max-width:560px}
+  .suggest-form{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-top:44px}
+  .sg-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .sg-field label{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .sg-field label span{color:var(--muted);font-weight:400;letter-spacing:.04em;text-transform:none}
+  .sg-field input{height:48px;background:#0f0c09;border:1px solid var(--line);color:var(--white);padding:0 18px;font-family:var(--sans);font-size:14px;line-height:1.5;border-radius:0}
+  .sg-field input::placeholder{color:#7d766a}
+  .sg-field input:focus{outline:none;border-color:rgba(221,162,80,.5)}
+  .suggest-form button{grid-column:1/-1;justify-self:center;width:240px;height:52px;margin-top:8px;background:var(--green);color:var(--white);border:none;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+  .suggest-form button:hover{background:var(--green-h)}
+  .suggest-form button:active{background:var(--green-a)}
+  .suggest-form button[disabled]{opacity:.6;cursor:not-allowed}
+  .suggest-form .form-msg{grid-column:1/-1;text-align:center;color:#d98a72;font-size:13px;font-weight:300;line-height:1.6;display:none}
+  .suggest-form .form-msg.is-visible{display:block}
+  .suggest-success{display:none;text-align:center;margin-top:44px}
+  .suggest-success.is-visible{display:block}
+  .suggest-success-title{font-family:var(--serif);font-weight:600;font-size:26px;color:var(--gold);letter-spacing:.01em}
+  .suggest-success p+p{margin-top:10px;color:var(--muted);font-weight:300;font-size:15px;line-height:1.7}
+  @media(max-width:820px){
+    .suggest-form{grid-template-columns:1fr}
+  }
+  @media(max-width:560px){
+    .suggest .sec-head{text-align:left;margin:0}
+    .suggest .sec-head p{margin:0}
+    .suggest-form button{justify-self:stretch;width:auto}
+    .suggest-form .form-msg,.suggest-success{text-align:left}
+  }
+  </style>
+  <div class="wrap">
+    <div class="suggest-box">
+      <div class="sec-head">
+        <span class="eyebrow">Your Turn</span>
+        <h2 class="title">What should I write<br>about next?</h2>
+        <p>Is there a place, tradition or travel question you haven&rsquo;t found here yet? Tell me, and it might become the next&nbsp;story.</p>
+      </div>
+      <div id="suggestGroup">
+        <form class="suggest-form" id="suggestForm">
+          <input type="hidden" name="access_key" value="f9b50bfe-94ac-4927-bf27-a5eb861ca997">
+          <input type="hidden" name="subject" value="New topic suggestion from My Sri Lanka">
+          <input type="hidden" name="from_name" value="My Sri Lanka &mdash; Topic suggestion">
+          <input type="checkbox" name="botcheck" style="display:none">
+          <div class="sg-field">
+            <label for="sg-topic">Topic</label>
+            <input type="text" id="sg-topic" name="topic" placeholder="Your idea for the next story is..." maxlength="300" required>
+          </div>
+          <div class="sg-field">
+            <label for="sg-email">Email <span>(optional)</span></label>
+            <input type="email" id="sg-email" name="email" placeholder="To hear when it&rsquo;s published">
+          </div>
+          <button type="submit">Send suggestion</button>
+          <p class="form-msg" id="suggestMsg"></p>
+        </form>
+      </div>
+      <div class="suggest-success" id="suggestSuccess">
+        <p class="suggest-success-title">Thank you!</p>
+        <p>Your idea is on its way to me. If you left your email, I&rsquo;ll let you know when the story is&nbsp;published.</p>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var form=document.getElementById('suggestForm'),group=document.getElementById('suggestGroup'),success=document.getElementById('suggestSuccess'),msg=document.getElementById('suggestMsg');
+    if(!form)return;
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var btn=form.querySelector('button[type="submit"]'),label=btn.textContent;
+      msg.classList.remove('is-visible');msg.textContent='';
+      btn.disabled=true;btn.textContent='Sending...';
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)})
+        .then(function(r){return r.json();})
+        .then(function(d){if(d.success){group.style.display='none';success.classList.add('is-visible');}else{throw new Error(d.message||'Send failed');}})
+        .catch(function(){btn.disabled=false;btn.textContent=label;msg.textContent='Something went wrong. Please try again, or email me at hello@mysrilankamagazine.com.';msg.classList.add('is-visible');});
+    });
+  })();
+  </script>
+</section>
+
 <!-- ============ NEWSLETTER ============ -->
 <section class="newsletter">
   <div class="wrap">
